@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://alkareem-c4viujgf.manus.space/sitemap.xml

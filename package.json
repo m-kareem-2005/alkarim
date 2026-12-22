@@ -1,0 +1,23 @@
+{
+  "name": "alkareem-campaign",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build:static": "mkdir -p dist && cp index.html robots.txt sitemap.xml manus-routes.json dist/ && cp -R css js images ar de en dist/",
+    "dev": "pnpm build:static && node server.js",
+    "start": "node server.js",
+    "db:migrate": "node migrate.js",
+    "db:migrate:auth": "node migrate-auth.mjs",
+    "db:verify": "node verify-db.js",
+    "test:auth": "node tests/auth-session.test.js",
+    "test:auth:isolated": "manus-webdev-test run --empty-db --setup \"pnpm db:migrate && pnpm db:migrate:auth\" -- node tests/auth-integration.test.mjs",
+    "test:http:isolated": "manus-webdev-test run --empty-db --setup \"pnpm db:migrate && pnpm db:migrate:auth\" --server \"pnpm dev\" -- node tests/http-smoke.js",
+    "test:http": "node tests/http-smoke.js"
+  },
+  "dependencies": {
+    "better-auth": "1.7.31",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.4"
+  }
+}
